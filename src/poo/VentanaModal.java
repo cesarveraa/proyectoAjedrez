@@ -19,7 +19,7 @@ public class VentanaModal extends JDialog {
         button3.setBackground(new Color(128, 0, 0));
         button3.setToolTipText("");
         button3.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-        button3.setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\Alfil.png"));
+        button3.setIcon(new javax.swing.ImageIcon("Imagenes/Alfil.png"));
         
                 button3.addActionListener(e -> {
                     result = "A" + d.substring(1);
@@ -32,7 +32,7 @@ public class VentanaModal extends JDialog {
                         button1.setBackground(new Color(128, 0, 0));
                         button1.setToolTipText("");
                         button1.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-                        button1.setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\Reina.png"));
+                        button1.setIcon(new javax.swing.ImageIcon("Imagenes/Reina.png"));
                         
                                 // Definir la acción cuando se hace clic en los botones
                                 button1.addActionListener(e -> {
@@ -45,7 +45,7 @@ public class VentanaModal extends JDialog {
                 button2.setBackground(new Color(128, 0, 0));
                 button2.setToolTipText("");
                 button2.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-                button2.setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\Torre.png"));
+                button2.setIcon(new javax.swing.ImageIcon("Imagenes/Torre.png"));
                 
                         button2.addActionListener(e -> {
                             result = "T" + d.substring(1);
@@ -57,7 +57,7 @@ public class VentanaModal extends JDialog {
         button4.setBackground(new Color(128, 0, 0));
         button4.setToolTipText("");
         button4.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-        button4.setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\Caballo.png"));
+        button4.setIcon(new javax.swing.ImageIcon("Imagenes/Caballo.png"));
         
                 button4.addActionListener(e -> {
                     result = "C" + d.substring(1);

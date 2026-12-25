@@ -81,7 +81,7 @@ public class Main1 extends JFrame {
 		contentPane.add(btnSalir);
 		
 		JLabel lblNewLabel = new JLabel("New label");
-		lblNewLabel.setIcon(new ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\Logo1.png"));
+		lblNewLabel.setIcon(new ImageIcon("Imagenes/Logo1.png"));
 		lblNewLabel.setBounds(10, 49, 116, 127);
 		contentPane.add(lblNewLabel);
 	}

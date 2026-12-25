@@ -2,7 +2,7 @@
  * 
  */
 /**
- * @author LENOVO
+ * @author Cesar Vera
  *
  */
 module ProyectoAjedrez {

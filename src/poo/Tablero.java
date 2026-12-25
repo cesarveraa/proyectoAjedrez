@@ -133,8 +133,8 @@ public Tablero() {
 						String input = VentanaModal1.showCustomInputDialog(Main.tab);
 						Main.guardarPartida(input,0,0);
 					} catch (SQLException e1) {
-						// TODO Auto-generated catch block
-						e1.printStackTrace();
+						JOptionPane.showMessageDialog(null, "No se pudo guardar la partida: "+e1.getMessage());
+						return;
 					}
 					dispose();
 				
@@ -317,8 +317,8 @@ public Tablero() {
                 			String input = VentanaModal1.showCustomInputDialog(Main.tab);
     						Main.guardarPartida(input,player2Time,player1Time);
     					} catch (SQLException e1) {
-    						// TODO Auto-generated catch block
-    						e1.printStackTrace();
+    						JOptionPane.showMessageDialog(null, "No se pudo guardar la partida: "+e1.getMessage());
+    						return;
     					}
                 		dispose();
                 	}
@@ -486,8 +486,8 @@ public Tablero() {
                 			String input = VentanaModal1.showCustomInputDialog(Main.tab);
     						Main.guardarPartida(input,player2Time,player1Time);
     					} catch (SQLException e1) {
-    						// TODO Auto-generated catch block
-    						e1.printStackTrace();
+    						JOptionPane.showMessageDialog(null, "No se pudo guardar la partida: "+e1.getMessage());
+    						return;
     					}
                 		dispose();
                 	}
@@ -557,42 +557,42 @@ public Tablero() {
 				
 				if(color.equals("Negras")) {
 					
-					boton[fila][columna].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\ReyNegro.png"));
+					boton[fila][columna].setIcon(new javax.swing.ImageIcon("Imagenes/ReyNegro.png"));
 				}else {
-					boton[fila][columna].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\Rey.png"));
+					boton[fila][columna].setIcon(new javax.swing.ImageIcon("Imagenes/Rey.png"));
 				}
 				
 				 
 				columna=3;
 				if(color.equals("Negras")) {
-					boton[fila][columna].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\ReinaNegra.png"));
+					boton[fila][columna].setIcon(new javax.swing.ImageIcon("Imagenes/ReinaNegra.png"));
 				}else {
-					boton[fila][columna].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\Reina.png"));
+					boton[fila][columna].setIcon(new javax.swing.ImageIcon("Imagenes/Reina.png"));
 				}
 				columna=5;
 				for(int j=0;j<2;j++) {
 					if(color.equals("Negras")) {
-						boton[fila][columna].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\AlfilNegro.png"));
+						boton[fila][columna].setIcon(new javax.swing.ImageIcon("Imagenes/AlfilNegro.png"));
 					}else {
-						boton[fila][columna].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\Alfil.png"));
+						boton[fila][columna].setIcon(new javax.swing.ImageIcon("Imagenes/Alfil.png"));
 					}
 					columna=2;
 				}
 				columna=1;
 				for(int j=0;j<2;j++) {
 					if(color.equals("Negras")) {
-						boton[fila][columna].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\CaballoNegro.png"));
+						boton[fila][columna].setIcon(new javax.swing.ImageIcon("Imagenes/CaballoNegro.png"));
 					}else {
-						boton[fila][columna].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\Caballo.png"));
+						boton[fila][columna].setIcon(new javax.swing.ImageIcon("Imagenes/Caballo.png"));
 					}
 					columna=6;
 				}
 				columna=0;
 				for(int j=0;j<2;j++) {
 					if(color.equals("Negras")) {
-						boton[fila][columna].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\TorreNegra.png"));
+						boton[fila][columna].setIcon(new javax.swing.ImageIcon("Imagenes/TorreNegra.png"));
 					}else {
-						boton[fila][columna].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\Torre.png"));
+						boton[fila][columna].setIcon(new javax.swing.ImageIcon("Imagenes/Torre.png"));
 					}
 					columna=7;
 				}
@@ -606,9 +606,9 @@ public Tablero() {
 				for(int j=0;j<8;j++) {
 				
 					if(color.equals("Negras")) {
-						boton[fila][columna+j].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\PeonNegro.png"));
+						boton[fila][columna+j].setIcon(new javax.swing.ImageIcon("Imagenes/PeonNegro.png"));
 					}else {
-						boton[fila][columna+j].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\Peon.png"));
+						boton[fila][columna+j].setIcon(new javax.swing.ImageIcon("Imagenes/Peon.png"));
 					
 					
 					}
@@ -627,42 +627,42 @@ public Tablero() {
 				
 				if(color.equals("Negras")) {
 					
-					boton[fila][columna].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\Rey.png"));
+					boton[fila][columna].setIcon(new javax.swing.ImageIcon("Imagenes/Rey.png"));
 				}else {
-					boton[fila][columna].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\ReyNegro.png"));
+					boton[fila][columna].setIcon(new javax.swing.ImageIcon("Imagenes/ReyNegro.png"));
 				}
 				
 				 
 				columna=3;
 				if(color.equals("Negras")) {
-					boton[fila][columna].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\Reina.png"));
+					boton[fila][columna].setIcon(new javax.swing.ImageIcon("Imagenes/Reina.png"));
 				}else {
-					boton[fila][columna].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\ReinaNegra.png"));
+					boton[fila][columna].setIcon(new javax.swing.ImageIcon("Imagenes/ReinaNegra.png"));
 				}
 				columna=5;
 				for(int j=0;j<2;j++) {
 					if(color.equals("Negras")) {
-						boton[fila][columna].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\Alfil.png"));
+						boton[fila][columna].setIcon(new javax.swing.ImageIcon("Imagenes/Alfil.png"));
 					}else {
-						boton[fila][columna].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\AlfilNegro.png"));
+						boton[fila][columna].setIcon(new javax.swing.ImageIcon("Imagenes/AlfilNegro.png"));
 					}
 					columna=2;
 				}
 				columna=1;
 				for(int j=0;j<2;j++) {
 					if(color.equals("Negras")) {
-						boton[fila][columna].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\Caballo.png"));
+						boton[fila][columna].setIcon(new javax.swing.ImageIcon("Imagenes/Caballo.png"));
 					}else {
-						boton[fila][columna].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\CaballoNegro.png"));
+						boton[fila][columna].setIcon(new javax.swing.ImageIcon("Imagenes/CaballoNegro.png"));
 					}
 					columna=6;
 				}
 				columna=0;
 				for(int j=0;j<2;j++) {
 					if(color.equals("Negras")) {
-						boton[fila][columna].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\Torre.png"));
+						boton[fila][columna].setIcon(new javax.swing.ImageIcon("Imagenes/Torre.png"));
 					}else {
-						boton[fila][columna].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\TorreNegra.png"));
+						boton[fila][columna].setIcon(new javax.swing.ImageIcon("Imagenes/TorreNegra.png"));
 					}
 					columna=7;
 				}
@@ -676,9 +676,9 @@ public Tablero() {
 				for(int j=0;j<8;j++) {
 				
 					if(color.equals("Negras")) {
-						boton[fila][columna+j].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\Peon.png"));
+						boton[fila][columna+j].setIcon(new javax.swing.ImageIcon("Imagenes/Peon.png"));
 					}else {
-						boton[fila][columna+j].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\PeonNegro.png"));
+						boton[fila][columna+j].setIcon(new javax.swing.ImageIcon("Imagenes/PeonNegro.png"));
 					
 					
 					}

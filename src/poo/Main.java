@@ -605,8 +605,7 @@ public class Main implements Serializable {
 		try {
 			n = ultimoMovimientoD();
 		} catch (SQLException e1) {
-			// TODO Auto-generated catch block
-			e1.printStackTrace();
+			System.out.println("Sin base de datos: "+e1.getMessage());
 		}
 		System.out.println("dfsdfsd: "+n);
 		if(xd) {
@@ -618,26 +617,14 @@ public class Main implements Serializable {
 				}
 			}
 		}
-		Conexion con=new Conexion();
-		Connection conexion = (Connection) con.getConexionPostgres();
-		PreparedStatement s;
-		
-		String query="insert into movidas"
-				+ "(cm, movidab) values "
-				+ "(?,?)";
-		try {
-			s=(PreparedStatement) conexion.prepareStatement(query);
+		// Sin base de datos se puede jugar igual: la jugada solo no queda guardada.
+		try (Connection conexion=new Conexion().getConexionPostgres();
+				PreparedStatement s=conexion.prepareStatement("insert into movidas (cm, movidab) values (?,?)")) {
 			s.setInt(1, n);
 			s.setString(2,d);
-			
-			
-			
-			
 			s.executeUpdate();
-			System.out.println("Datos ingresados correctamente");
-			
 		} catch (SQLException e) {
-			System.out.println("Productovendido"+e.getMessage());
+			System.out.println("Jugada sin guardar: "+e.getMessage());
 		}
 		try {
 			PrintWriter escritor = new PrintWriter( new FileWriter(jugadas,true));
@@ -688,25 +675,25 @@ public class Main implements Serializable {
 				if(i.equals("O-O-OB")||i.equals("O-O-ON")) {
 						System.out.println("dfasdfasdfsadf"+ pos);
 						if(i.charAt(5)=='B') {
-							Tablero.boton[7][2].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\correcto.png"));
+							Tablero.boton[7][2].setIcon(new javax.swing.ImageIcon("Imagenes/correcto.png"));
 						}else {
-							Tablero.boton[0][2].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\correcto.png"));
+							Tablero.boton[0][2].setIcon(new javax.swing.ImageIcon("Imagenes/correcto.png"));
 						}
 					
 					
 					
 				}else {
 					if(i.charAt(3)=='B') {
-						Tablero.boton[7][6].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\correcto.png"));
+						Tablero.boton[7][6].setIcon(new javax.swing.ImageIcon("Imagenes/correcto.png"));
 					}else {
-						Tablero.boton[0][6].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\correcto.png"));
+						Tablero.boton[0][6].setIcon(new javax.swing.ImageIcon("Imagenes/correcto.png"));
 					}
 				}
 				
 			}else {
 				c=(int)(i.charAt(1)-97);
 				f=8-(int)(i.charAt(2)-48);
-				Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\correcto.png"));
+				Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("Imagenes/correcto.png"));
 			}
 			
 		}
@@ -740,25 +727,25 @@ public class Main implements Serializable {
 				if(i.equals("O-O-OB")||i.equals("O-O-ON")) {
 						//System.out.println("dfasdfasdfsadf"+ pos);
 						if(i.charAt(5)=='B') {
-							Tablero.boton[7][2].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\correcto.png"));
+							Tablero.boton[7][2].setIcon(new javax.swing.ImageIcon("Imagenes/correcto.png"));
 						}else {
-							Tablero.boton[0][2].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\correcto.png"));
+							Tablero.boton[0][2].setIcon(new javax.swing.ImageIcon("Imagenes/correcto.png"));
 						}
 					
 					
 					
 				}else {
 					if(i.charAt(3)=='B') {
-						Tablero.boton[7][6].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\correcto.png"));
+						Tablero.boton[7][6].setIcon(new javax.swing.ImageIcon("Imagenes/correcto.png"));
 					}else {
-						Tablero.boton[0][6].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\correcto.png"));
+						Tablero.boton[0][6].setIcon(new javax.swing.ImageIcon("Imagenes/correcto.png"));
 					}
 				}
 				
 			}else {
 				c=(int)(i.charAt(1)-97);
 				f=8-(int)(i.charAt(2)-48);
-				Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\correcto.png"));
+				Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("Imagenes/correcto.png"));
 			}
 			
 		}
@@ -778,44 +765,44 @@ public class Main implements Serializable {
 					switch(d.charAt(0)) {
 					case 'R':
 						if(d.substring(3).equals(""+'B')) {
-							Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\Rey.png"));
+							Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("Imagenes/Rey.png"));
 						}else {
-							Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\ReyNegro.png"));
+							Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("Imagenes/ReyNegro.png"));
 						}
 						break;
 					case 'D':
 						if(d.substring(3).equals(""+'B')) {
-							Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\Reina.png"));
+							Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("Imagenes/Reina.png"));
 						}else {
-							Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\ReinaNegra.png"));
+							Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("Imagenes/ReinaNegra.png"));
 						}
 						break;
 					case 'C':
 						if(d.substring(3).equals(""+'B')) {
-							Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\Caballo.png"));
+							Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("Imagenes/Caballo.png"));
 						}else {
-							Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\CaballoNegro.png"));
+							Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("Imagenes/CaballoNegro.png"));
 						}
 						break;
 					case 'P':
 						if(d.substring(3).equals(""+'B')) {
-							Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\Peon.png"));
+							Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("Imagenes/Peon.png"));
 						}else {
-							Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\PeonNegro.png"));
+							Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("Imagenes/PeonNegro.png"));
 						}
 						break;
 					case 'A':
 						if(d.substring(3).equals(""+'B')) {
-							Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\Alfil.png"));
+							Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("Imagenes/Alfil.png"));
 						}else {
-							Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\AlfilNegro.png"));
+							Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("Imagenes/AlfilNegro.png"));
 						}
 						break;
 					case 'T':
 						if(d.substring(3).equals(""+'B')) {
-							Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\Torre.png"));
+							Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("Imagenes/Torre.png"));
 						}else {
-							Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\TorreNegra.png"));
+							Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("Imagenes/TorreNegra.png"));
 						}
 						break;
 					}
@@ -832,44 +819,44 @@ public class Main implements Serializable {
 					switch(d.charAt(0)) {
 					case 'R':
 						if(d.substring(3).equals(""+'B')) {
-							Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\ReyNegro.png"));
+							Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("Imagenes/ReyNegro.png"));
 						}else {
-							Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\Rey.png"));
+							Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("Imagenes/Rey.png"));
 						}
 						break;
 					case 'D':
 						if(d.substring(3).equals(""+'B')) {
-							Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\ReinaNegra.png"));
+							Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("Imagenes/ReinaNegra.png"));
 						}else {
-							Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\Reina.png"));
+							Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("Imagenes/Reina.png"));
 						}
 						break;
 					case 'C':
 						if(d.substring(3).equals(""+'B')) {
-							Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\CaballoNegro.png"));
+							Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("Imagenes/CaballoNegro.png"));
 						}else {
-							Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\Caballo.png"));
+							Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("Imagenes/Caballo.png"));
 						}
 						break;
 					case 'P':
 						if(d.substring(3).equals(""+'B')) {
-							Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\PeonNegro.png"));
+							Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("Imagenes/PeonNegro.png"));
 						}else {
-							Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\Peon.png"));
+							Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("Imagenes/Peon.png"));
 						}
 						break;
 					case 'A':
 						if(d.substring(3).equals(""+'B')) {
-							Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\AlfilNegro.png"));
+							Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("Imagenes/AlfilNegro.png"));
 						}else {
-							Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\Alfil.png"));
+							Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("Imagenes/Alfil.png"));
 						}
 						break;
 					case 'T':
 						if(d.substring(3).equals(""+'B')) {
-							Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\TorreNegra.png"));
+							Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("Imagenes/TorreNegra.png"));
 						}else {
-							Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("C:\\Users\\LENOVO\\eclipse-workspace\\ProyectoAjedrez\\Imagenes\\Torre.png"));
+							Tablero.boton[f][c].setIcon(new javax.swing.ImageIcon("Imagenes/Torre.png"));
 						}
 						break;
 					}
