@@ -1,6 +1,6 @@
 # PractiChess
 
-Ajedrez de escritorio en Java, para jugar entre dos o contra un bot. Lo hice en 2023 para Programación Orientada a Objetos, en la universidad.
+Ajedrez de escritorio en Java, para jugar entre dos o contra un bot. Lo hice en 2023 para Programación Orientada a Objetos, en la universidad. Se presentó en FUNCTEC 2023.
 
 ![Partida contra el bot](docs/partida.png)
 
